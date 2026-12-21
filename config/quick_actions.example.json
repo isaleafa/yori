@@ -1,0 +1,21 @@
+[
+  {
+    "id": "nas-backup",
+    "title": "触发 NAS 增量备份",
+    "description": "调用本地备份 Webhook，将照片与数据库同步至冷备盘",
+    "category": "运维",
+    "method": "POST",
+    "url": "http://127.0.0.1:9000/hooks/nas-backup",
+    "headers": {
+      "Authorization": "Bearer replace-with-your-token"
+    }
+  },
+  {
+    "id": "home-lights-off",
+    "title": "关闭书房灯光",
+    "description": "通过 Home Assistant Webhook 一键关闭书房主灯",
+    "category": "智能家居",
+    "method": "POST",
+    "url": "http://homeassistant.local:8123/api/webhook/study-lights-off"
+  }
+]

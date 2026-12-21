@@ -1,0 +1,20 @@
+[
+  {
+    "tail": "1001",
+    "label": "尾号 1001",
+    "carrier": "中国移动",
+    "slot": 1,
+    "query_number": "10086",
+    "data_cmd": "CXLL",
+    "bill_cmd": "YE"
+  },
+  {
+    "tail": "2002",
+    "label": "尾号 2002",
+    "carrier": "中国电信",
+    "slot": 2,
+    "query_number": "10001",
+    "data_cmd": "108",
+    "bill_cmd": "102"
+  }
+]

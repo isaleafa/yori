@@ -1,0 +1,46 @@
+name: yori
+
+services:
+  inbox:
+    image: python:3.12-slim
+    user: "1000:1000"
+    working_dir: /app
+    entrypoint: ["/app/yori"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      - PUBLIC_ORIGIN=${PUBLIC_ORIGIN:-https://yori.example.com:19443}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-https://yori.example.com:19443}
+      - TLS_HOSTNAMES=${TLS_HOSTNAMES:-yori.example.com}
+      - SIM1_TAIL=${SIM1_TAIL:-1001}
+      - SIM2_TAIL=${SIM2_TAIL:-2002}
+      - DOH_UPSTREAM=http://adguardhome:3000/dns-query
+      - FRPS_WS_UPSTREAM=http://frps:7000
+      - K40_HTTP_BASE=http://frps:15000
+      - PBOX_BASE_URL=${PBOX_BASE_URL:-}
+    ports:
+      - "${YORI_PORT:-19443}:19443"
+    volumes:
+      - ./yori:/app/yori:ro
+      - ./certs:/app/certs:ro
+      - ./config:/app/config:ro
+      - ./private:/app/private:ro
+      - ./data:/app/data
+      - ./adguard/work/data/filters:/app/filters:ro
+
+  adguardhome:
+    image: adguard/adguardhome:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3053:3000"
+    volumes:
+      - ./adguard/conf:/opt/adguardhome/conf
+      - ./adguard/work:/opt/adguardhome/work
+
+  frps:
+    image: snowdreamtech/frps:latest
+    restart: unless-stopped
+    volumes:
+      - ./private/frps.toml:/etc/frp/frps.toml:ro

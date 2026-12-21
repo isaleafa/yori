@@ -1,0 +1,15 @@
+.DS_Store
+.env
+data/
+private/
+certs/
+adguard/
+yori
+inbox
+web/node_modules/
+web/dist/
+*.log
+*.db
+*.ipa
+config/lines.json
+config/quick_actions.json

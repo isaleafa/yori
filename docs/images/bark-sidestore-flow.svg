@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" width="1080" height="420" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1a6b48"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="420" rx="20" fill="#f5f4ef"/>
+  <text x="40" y="48" font-size="20" font-weight="700" fill="#181b17">两条核心自动化链路：Bark 加密推送 &amp; SideStore 私有源更新</text>
+
+  <!-- Row 1: Bark E2EE -->
+  <text x="40" y="88" font-size="13.5" font-weight="700" fill="#1a6b48">链路 A · 端到端加密短信推送（APNs 全程不可见明文）</text>
+
+  <rect x="40" y="102" width="190" height="92" rx="12" fill="#ffffff" stroke="#d9dbd4"/>
+  <text x="56" y="130" font-size="14" font-weight="700" fill="#181b17">1. 安卓备用机</text>
+  <text x="56" y="152" font-size="11.5" fill="#525851">SmsForwarder 捕获短信</text>
+  <text x="56" y="172" font-size="11.5" fill="#73776f">POST /api/k40/webhook</text>
+
+  <rect x="275" y="102" width="230" height="92" rx="12" fill="#ffffff" stroke="#1a6b48" stroke-width="1.6"/>
+  <text x="291" y="130" font-size="14" font-weight="700" fill="#1e3328">2. Yori 本地加密打包</text>
+  <text x="291" y="152" font-size="11.5" fill="#525851">提取验证码 / 取件码</text>
+  <text x="291" y="172" font-size="11.5" fill="#1a6b48">AES-128-CBC + 随机 16B IV</text>
+
+  <rect x="550" y="102" width="210" height="92" rx="12" fill="#ffffff" stroke="#d9dbd4"/>
+  <text x="566" y="130" font-size="14" font-weight="700" fill="#181b17">3. Bark / APNs 通道</text>
+  <text x="566" y="152" font-size="11.5" fill="#525851">只转发密文 ciphertext + iv</text>
+  <text x="566" y="172" font-size="11.5" fill="#73776f">中转服务器无法窥探内容</text>
+
+  <rect x="805" y="102" width="235" height="92" rx="12" fill="#f4f8f5" stroke="#1a6b48"/>
+  <text x="821" y="130" font-size="14" font-weight="700" fill="#1e3328">4. iPhone 本地解密弹出</text>
+  <text x="821" y="152" font-size="11.5" fill="#525851">Bark 扩展用同密钥还原正文</text>
+  <text x="821" y="172" font-size="11.5" fill="#73776f">点通知直接打开 Yori App</text>
+
+  <line x1="230" y1="148" x2="271" y2="148" stroke="#1a6b48" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="505" y1="148" x2="546" y2="148" stroke="#1a6b48" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="760" y1="148" x2="801" y2="148" stroke="#1a6b48" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Row 2: SideStore Private Source -->
+  <text x="40" y="246" font-size="13.5" font-weight="700" fill="#1a6b48">链路 B · 免 $99 开发者账号的 iOS 私有应用商店（SideStore 自动更新）</text>
+
+  <rect x="40" y="260" width="215" height="106" rx="12" fill="#ffffff" stroke="#d9dbd4"/>
+  <text x="56" y="288" font-size="14" font-weight="700" fill="#181b17">1. Mac 一键打包发版</text>
+  <text x="56" y="310" font-size="11.5" fill="#525851">./scripts/release-ios.sh</text>
+  <text x="56" y="330" font-size="11.5" fill="#73776f">xcodebuild 无签名 IPA</text>
+  <text x="56" y="348" font-size="11.5" fill="#73776f">计算 SHA256 + 原子更新清单</text>
+
+  <rect x="305" y="260" width="235" height="106" rx="12" fill="#ffffff" stroke="#1a6b48" stroke-width="1.6"/>
+  <text x="321" y="288" font-size="14" font-weight="700" fill="#1e3328">2. Yori 私有源托管</text>
+  <text x="321" y="310" font-size="11.5" fill="#525851">/app/{token}/source.json</text>
+  <text x="321" y="330" font-size="11.5" fill="#73776f">兼容 AltStore / SideStore 协议</text>
+  <text x="321" y="348" font-size="11.5" fill="#73776f">高熵随机 Token 鉴权防枚举</text>
+
+  <rect x="590" y="260" width="205" height="106" rx="12" fill="#ffffff" stroke="#d9dbd4"/>
+  <text x="606" y="288" font-size="14" font-weight="700" fill="#181b17">3. Yori App 检测新版</text>
+  <text x="606" y="310" font-size="11.5" fill="#525851">GET /api/app/release</text>
+  <text x="606" y="330" font-size="11.5" fill="#73776f">对比版本号与更新说明</text>
+  <text x="606" y="348" font-size="11.5" fill="#73776f">一键跳转 sidestore://</text>
+
+  <rect x="845" y="260" width="195" height="106" rx="12" fill="#f4f8f5" stroke="#1a6b48"/>
+  <text x="861" y="288" font-size="14" font-weight="700" fill="#1e3328">4. iPhone 本地重签安装</text>
+  <text x="861" y="310" font-size="11.5" fill="#525851">SideStore 无线自动签名</text>
+  <text x="861" y="330" font-size="11.5" fill="#73776f">保留全部 Keychain 数据</text>
+  <text x="861" y="348" font-size="11.5" fill="#73776f">配合快捷指令 7 天自动续签</text>
+
+  <line x1="255" y1="313" x2="301" y2="313" stroke="#1a6b48" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="540" y1="313" x2="586" y2="313" stroke="#1a6b48" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="795" y1="313" x2="841" y2="313" stroke="#1a6b48" stroke-width="2" marker-end="url(#arr)"/>
+</svg>

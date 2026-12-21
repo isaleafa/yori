@@ -1,0 +1,366 @@
+.section-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+
+.section-tabs button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.section-tabs button.active {
+  background: var(--surface-elevated);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+.usage-card {
+  padding: 14px;
+}
+
+.usage-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.usage-carrier-name {
+  color: #bfd1c5;
+  font-size: 12px;
+}
+
+.usage-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+}
+
+.usage-block {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #ffffff24;
+}
+
+.usage-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.usage-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #7ad3a4;
+}
+
+.usage-block-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.usage-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 0 0;
+}
+
+
+.pbox-section {
+  margin-top: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.pbox-composer {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  display: grid;
+  gap: 10px;
+}
+
+.pbox-composer textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 76px;
+  padding: 10px 12px;
+  border: 1px solid #d7d9d3;
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.pbox-file-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface-pill);
+  font-size: 12.5px;
+}
+
+.pbox-file-chip button {
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.pbox-composer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pbox-send-btn {
+  min-height: 38px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.pbox-send-btn:disabled {
+  opacity: 0.45;
+}
+
+.pbox-toolbar {
+  display: flex;
+  gap: 8px;
+}
+
+.pbox-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-secondary);
+  font-size: 13.5px;
+}
+
+.pbox-text {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pbox-attachment {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.pbox-preview-img {
+  max-width: 100%;
+  max-height: 280px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.pbox-file-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface-pill);
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 660;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.pbox-ai-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(124, 58, 237, 0.08);
+  border: 1px solid rgba(124, 58, 237, 0.16);
+}
+
+.pbox-ai-box strong {
+  display: block;
+  font-size: 11.5px;
+  color: var(--paper-accent);
+  margin-bottom: 4px;
+}
+
+.pbox-ai-box p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.pickup-board {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(194, 102, 24, 0.22);
+  border-radius: 20px;
+  background: var(--pickup-bg);
+  box-shadow: 0 8px 24px rgba(164, 88, 22, 0.06);
+}
+
+.pickup-board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.pickup-board-title {
+  font-size: 13.5px;
+  font-weight: 740;
+  color: var(--warning);
+}
+
+.pickup-board-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(217, 119, 6, 0.14);
+  color: var(--warning);
+  font-size: 11.5px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+.pickup-board-list {
+  display: grid;
+  gap: 8px;
+}
+
+.pickup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 14px;
+  background: var(--surface-elevated);
+  border: 1px solid rgba(194, 102, 24, 0.12);
+}
+
+.pickup-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pickup-code-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pickup-code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.pickup-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pickup-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.pickup-btn {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.pickup-btn:active {
+  transform: scale(0.96);
+}
+
+.pickup-copy {
+  background: #c25912;
+  color: #fff;
+}
+
+.pickup-done {
+  background: var(--surface-pill);
+  color: var(--text-secondary);
+}
+
+.pickup-snippet {
+  background: rgba(217, 119, 6, 0.12);
+}
+
+.pickup-snippet span {
+  color: var(--warning);
+}
+
+.pickup-snippet strong {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  color: var(--warning);
+}
+
+.pickup-snippet.is-picked {
+  background: var(--surface-pill);
+  opacity: 0.72;
+}
+
+.pickup-snippet.is-picked strong {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.copy-button.pickup-copy-btn {
+  padding: 0 12px;
+  background: rgba(217, 119, 6, 0.14);
+  color: var(--warning);
+}
+
