@@ -30,6 +30,25 @@
 ![工具总览](docs/images/05-tools-overview.png)
 ![DIY 工具示例](docs/images/06-tools-diy.png)
 
+## 界面预览（iPhone 原生 SwiftUI 客户端）
+
+<table>
+  <tr>
+    <td><img src="docs/images/ios-01-sms.png" alt="iOS 短信收件箱" width="210" /></td>
+    <td><img src="docs/images/ios-02-feed.png" alt="iOS 播报文件夹" width="210" /></td>
+    <td><img src="docs/images/ios-03-pbox.png" alt="iOS 发给自己" width="210" /></td>
+    <td><img src="docs/images/ios-04-tools.png" alt="iOS 工具与 DIY 扩展" width="210" /></td>
+  </tr>
+  <tr>
+    <td align="center">短信与待取快递</td>
+    <td align="center">结构化播报</td>
+    <td align="center">发给自己 &amp; AI 总结</td>
+    <td align="center">工具箱 &amp; DIY 插件</td>
+  </tr>
+</table>
+
+> 在 Xcode 中打开 `ios/Yori.xcodeproj` 即可在模拟器或真机编译运行；配合 `DEMO_MODE=1` 后端和启动环境变量 `YORI_API_ROOT=http://127.0.0.1:8080/api/` 即可直接体验无配置本地演示。
+
 ---
 
 ## 30 秒本地体验（无需证书、无需配置）

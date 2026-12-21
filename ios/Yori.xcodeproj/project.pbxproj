@@ -1,0 +1,67 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 77;
+ objects = {
+ 000000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+ 000000000000000000000014 = {isa = PBXBuildFile; fileRef = 000000000000000000000013; };
+ 000000000000000000000015 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000014,); runOnlyForDeploymentPostprocessing = 0; };
+ 000000000000000000000001 = {isa = PBXProject; buildConfigurationList = 000000000000000000000002; mainGroup = 000000000000000000000003; productRefGroup = 000000000000000000000004; targets = (000000000000000000000005,); compatibilityVersion = "Xcode 16.0"; developmentRegion = zh_CN; knownRegions = (zh_CN, Base); projectDirPath = ""; projectRoot = ""; };
+ 000000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000A,00000000000000000000000B,); defaultConfigurationName = Release; };
+ 000000000000000000000003 = {isa = PBXGroup; children = (000000000000000000000006,000000000000000000000007,000000000000000000000016,000000000000000000000018,00000000000000000000001A,00000000000000000000001C,000000000000000000000013,000000000000000000000004,); sourceTree = "<group>"; };
+ 000000000000000000000004 = {isa = PBXGroup; children = (000000000000000000000008,); name = Products; sourceTree = "<group>"; };
+ 000000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000009; buildPhases = (00000000000000000000000C,000000000000000000000015,); buildRules = (); dependencies = (); name = F50; productName = F50; productReference = 000000000000000000000008; productType = "com.apple.product-type.application"; };
+ 000000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoriApp.swift; sourceTree = "<group>"; };
+ 000000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inbox.swift; sourceTree = "<group>"; };
+ 000000000000000000000016 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
+ 000000000000000000000018 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsViews.swift; sourceTree = "<group>"; };
+ 00000000000000000000001A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedViews.swift; sourceTree = "<group>"; };
+ 00000000000000000000001C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceSupport.swift; sourceTree = "<group>"; };
+ 000000000000000000000008 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = F50.app; sourceTree = BUILT_PRODUCTS_DIR; };
+ 000000000000000000000009 = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000D,00000000000000000000000E,); defaultConfigurationName = Release; };
+ 00000000000000000000000A = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;}; name = Debug; };
+ 00000000000000000000000B = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos;}; name = Release; };
+ 00000000000000000000000C = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000000F,000000000000000000000010,000000000000000000000017,000000000000000000000019,00000000000000000000001B,00000000000000000000001D,); runOnlyForDeploymentPostprocessing = 0; };
+ 00000000000000000000000F = {isa = PBXBuildFile; fileRef = 000000000000000000000006; };
+ 000000000000000000000010 = {isa = PBXBuildFile; fileRef = 000000000000000000000007; };
+ 000000000000000000000017 = {isa = PBXBuildFile; fileRef = 000000000000000000000016; };
+ 000000000000000000000019 = {isa = PBXBuildFile; fileRef = 000000000000000000000018; };
+ 00000000000000000000001B = {isa = PBXBuildFile; fileRef = 00000000000000000000001A; };
+ 00000000000000000000001D = {isa = PBXBuildFile; fileRef = 00000000000000000000001C; };
+ 00000000000000000000000D = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+   PRODUCT_BUNDLE_IDENTIFIER = com.example.yori;
+   PRODUCT_NAME = F50;
+   ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+   CODE_SIGN_STYLE = Automatic;
+   IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+   SWIFT_VERSION = 6.0;
+   GENERATE_INFOPLIST_FILE = YES;
+   INFOPLIST_FILE = Info.plist;
+   ALWAYS_SEARCH_USER_PATHS = NO;
+   INFOPLIST_KEY_CFBundleDisplayName = "Yori";
+   INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+   INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+   TARGETED_DEVICE_FAMILY = 1;
+   CURRENT_PROJECT_VERSION = 57;
+   MARKETING_VERSION = 2.8.13;
+ }; };
+ 00000000000000000000000E = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+   PRODUCT_BUNDLE_IDENTIFIER = com.example.yori;
+   PRODUCT_NAME = F50;
+   ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+   CODE_SIGN_STYLE = Automatic;
+   IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+   SWIFT_VERSION = 6.0;
+   GENERATE_INFOPLIST_FILE = YES;
+   INFOPLIST_FILE = Info.plist;
+   ALWAYS_SEARCH_USER_PATHS = NO;
+   INFOPLIST_KEY_CFBundleDisplayName = "Yori";
+   INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+   INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+   TARGETED_DEVICE_FAMILY = 1;
+   CURRENT_PROJECT_VERSION = 57;
+   MARKETING_VERSION = 2.8.13;
+ }; };
+ }; rootObject = 000000000000000000000001;
+}
